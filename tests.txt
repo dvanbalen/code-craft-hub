@@ -1,0 +1,108 @@
+Test1: Add a new course (POST)
+
+curl -X POST http://localhost:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Python Basics",
+    "description": "Learn Python fundamentals including variables, loops, and functions",
+    "target_date": "2025-12-31",
+    "status": "Not Started"
+  }'
+
+
+Expected response (201 Created):
+
+{
+  "success": true,
+  "message": "Course added successfully",
+  "course": {
+    "id": 1,
+    "name": "Python Basics",
+    "description": "Learn Python fundamentals including variables, loops, and functions",
+    "target_date": "2025-12-31",
+    "status": "Not Started",
+    "created_at": "2025-11-04 10:30:00"
+  }
+}
+
+Test 2: get all courses (GET)
+
+curl http://localhost:5000/api/courses
+
+Expected response (200 OK)
+
+{
+  "success": true,
+  "count": 1,
+  "courses": [
+    {
+      "id": 1,
+      "name": "Python Basics",
+      "description": "Learn Python fundamentals",
+      "target_date": "2025-12-31",
+      "status": "Not Started",
+      "created_at": "2025-11-04 10:30:00"
+    }
+  ]
+}
+
+
+Test 3: get specific course (GET)
+
+curl http://localhost:5000/api/courses/1
+
+Test 4: update course (PUT)
+
+curl -X PUT http://localhost:5000/api/courses/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "In Progress"
+  }'
+
+Test 5: Delete course (DELETE)
+
+curl -X DELETE http://localhost:5000/api/courses/1
+
+
+ERROR Test cases:
+
+Test 6: MIssing required fields
+
+curl -X POST http://localhost:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Incomplete Course"
+  }'
+
+
+Expected response (400 bad request)
+
+{
+  "success": false,
+  "error": "Missing required field: description"
+}
+
+
+Test 7: invalid status value
+
+curl -X POST http://localhost:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Test Course",
+    "description": "Test",
+    "target_date": "2025-12-31",
+    "status": "Invalid Status"
+  }'
+
+Test 8: course not found
+
+curl http://localhost:5000/api/courses/999
+
+Expected response (404 not found)
+
+{
+  "success": false,
+  "error": "Course not found"
+}
+
+
